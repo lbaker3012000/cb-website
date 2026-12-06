@@ -10,7 +10,7 @@ const SITE = {
 // Enquiries go into the C&B job app (as a new enquiry) and a copy is emailed to info@
 const SUPABASE_URL = 'https://sbkhayldmeuatszvmwxx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_T7uSCj3HzQPmVGt3LE95HA_Vz8LviT1';
-const EMAIL_TO = 'info@cunninghamandbaker.co.uk';
+const EMAIL_TO = 'b42404ac59568a0692392c8032387ceb'; // FormSubmit's code for info@ (keeps the address out of the page source)
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 

@@ -124,3 +124,7 @@ img { max-width: 100%; height: auto; }
 .legal li { margin-bottom: .4em; }
 .legal .muted { color: var(--muted); }
 .legal .back { margin-top: 2em; }
+
+/* Skip link for keyboard and screen-reader users */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: #fff; color: #0d2131; padding: 10px 16px; border-radius: 6px; font-weight: 700; }
+.skip:focus { top: 12px; }

@@ -25,6 +25,7 @@ if (SITE.gasSafeNo || SITE.fGasNo) {
   document.querySelectorAll('[data-fill="gas-safe-no"]').forEach(b => { b.textContent = SITE.gasSafeNo; });
   document.querySelectorAll('[data-fill="f-gas-no"]').forEach(b => { b.textContent = SITE.fGasNo; });
   document.querySelectorAll('.badge').forEach((b, i) => { if (!(i === 0 ? SITE.gasSafeNo : SITE.fGasNo)) b.remove(); });
+  document.querySelectorAll('.badge img[data-src]').forEach(i => { i.src = i.dataset.src; });
   show('badges');
 }
 if (SITE.photos.length) {

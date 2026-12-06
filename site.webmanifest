@@ -1,0 +1,12 @@
+{
+  "name": "C&B: Plumbing, Heating, Air Con & Bathrooms",
+  "short_name": "C&B",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0d2131",
+  "theme_color": "#0d2131",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

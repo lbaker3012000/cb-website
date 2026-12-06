@@ -48,30 +48,30 @@ form.addEventListener('submit', async e => {
   const btn = form.querySelector('button[type=submit]');
   btn.disabled = true; btn.textContent = 'Sending…'; say('');
   const row = { name: d.name, phone: d.phone, email: d.email, address: d.address, postcode: d.postcode, service: d.service, message: d.message };
-  let saved = false, mailed = false;
+  // Never leave the button spinning: give up on any request after 12 seconds
+  const timed = (url, opts, ms = 12000) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return fetch(url, { ...opts, signal: c.signal }).finally(() => clearTimeout(t)); };
+  // Email copy to info@ goes in the background; the page doesn't wait for it
+  const mail = timed(`https://formsubmit.co/ajax/${EMAIL_TO}`, {
+    method: 'POST', keepalive: true,
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `Website enquiry: ${d.service || 'General'} – ${d.name}`, _template: 'table', _captcha: 'false',
+      Name: d.name, Phone: d.phone || '—', Email: d.email || '—', Address: d.address || '—', Postcode: d.postcode || '—',
+      Service: d.service || '—', Message: d.message || '—',
+    }),
+  }).then(r => r.ok).catch(() => false);
+  let saved = false;
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/web_enquiries`, {
+    const r = await timed(`${SUPABASE_URL}/rest/v1/web_enquiries`, {
       method: 'POST',
       headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify(row),
     });
     saved = r.ok;
-  } catch { /* fall through to email */ }
-  try {
-    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL_TO}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        _subject: `Website enquiry: ${d.service || 'General'} – ${d.name}`,
-        _template: 'table', _captcha: 'false',
-        Name: d.name, Phone: d.phone || '—', Email: d.email || '—', Address: d.address || '—', Postcode: d.postcode || '—',
-        Service: d.service || '—', Message: d.message || '—',
-      }),
-    });
-    mailed = r.ok;
-  } catch { /* ignore */ }
+  } catch { /* fall back to the email result */ }
+  const ok = saved || await mail;
   btn.disabled = false; btn.textContent = 'Send enquiry';
-  if (saved || mailed) {
+  if (ok) {
     form.reset();
     say('Thanks, your enquiry has been sent. We\'ll be in touch soon.', 'ok');
   } else {

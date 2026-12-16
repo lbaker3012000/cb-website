@@ -1,0 +1,20 @@
+# Tells Bing (and through it ChatGPT, Copilot and DuckDuckGo) about every page each time the site is published.
+name: Ping IndexNow
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+jobs:
+  ping:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit sitemap URLs
+        run: |
+          sleep 60
+          urls=$(curl -fsSL https://cunninghamandbaker.co.uk/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | python3 -c 'import json,sys;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          echo "$urls"
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"cunninghamandbaker.co.uk\",\"key\":\"d72a7e86efb4874e608404ffe34ddf00\",\"keyLocation\":\"https://cunninghamandbaker.co.uk/d72a7e86efb4874e608404ffe34ddf00.txt\",\"urlList\":$urls}"

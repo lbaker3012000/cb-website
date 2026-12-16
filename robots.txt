@@ -1,5 +1,22 @@
+# C&B website: everyone is welcome to read and index this site.
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /tools/
+
+# AI search and assistant crawlers: allowed, so we can be found and cited in AI answers
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /tools/
 
 Sitemap: https://cunninghamandbaker.co.uk/sitemap.xml

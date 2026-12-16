@@ -153,3 +153,25 @@ img { max-width: 100%; height: auto; }
 .more-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 18px; }
 .more-card { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--navy); text-decoration: none; padding: 18px 20px; }
 .more-card:hover { border-color: var(--gold); }
+
+/* Areas and common-jobs pages */
+.two-col { display: grid; gap: 34px 48px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.svc-blocks.one { grid-template-columns: 1fr; gap: 20px; }
+.svc-block h3 { font-size: 1.1rem; margin: 0 0 6px; }
+.ticks { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.ticks li { position: relative; padding-left: 30px; color: var(--ink); }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: .45em; width: 12px; height: 7px; border-left: 3px solid var(--gold); border-bottom: 3px solid var(--gold); transform: rotate(-45deg); }
+.recent { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.recent li { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; }
+.recent small { color: var(--muted); font-size: .85rem; }
+.prose { max-width: 760px; }
+.prose p { color: var(--ink); }
+.area-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 16px; }
+.area-card, .job-card { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; text-decoration: none; color: var(--navy); }
+.area-card span, .job-card span { color: var(--muted); font-size: .92rem; }
+.area-card:hover, .job-card:hover { border-color: var(--gold); }
+.mt { margin-top: 34px; }
+.updated { color: var(--muted); font-size: .85rem; margin: 0 0 26px; }
+.area-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.area-links a { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.area-links a:hover { border-color: var(--gold); }

@@ -5,13 +5,71 @@ The home page (index.html) and privacy page are hand-written and not touched, ap
 """
 import html, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from content import SERVICES, COMMON, TOWNS, OTHER_AREAS, JOBS_DONE, TOWNS_LINE
+import datetime, re
+from content import SERVICES, COMMON, TOWNS, OTHER_AREAS, JOBS_DONE as HAND_JOBS, TOWNS_LINE
+
+# ---------------------------------------------------------------------------
+# Jobs shown on the site = hand-written entries + finished jobs from the app (tools/jobs_live.json)
+# ---------------------------------------------------------------------------
+DISTRICT_TOWN = {'TN39': 'bexhill', 'TN40': 'bexhill', 'TN34': 'hastings', 'TN35': 'hastings',
+                 'TN37': 'st-leonards', 'TN38': 'st-leonards', 'BN20': 'eastbourne', 'BN21': 'eastbourne',
+                 'BN22': 'eastbourne', 'BN23': 'eastbourne', 'TN31': 'rye', 'TN33': 'battle', 'BN27': 'hailsham'}
+# words in a job's description -> which "common jobs" page it belongs on
+TAG_WORDS = [
+    ('shower-screens-and-trays', r'shower screen|bath screen|shower tray|\btray\b|enclosure|bath panel'),
+    ('showers', r'shower(?! screen| tray)|rainfall|riser|shower pump|processor|shower valve'),
+    ('tap-replacement', r'\btaps?\b|mixer'),
+    ('leak-under-sink', r'\btrap\b|\btraps\b|\bwaste\b|sink leak|basin leak'),
+    ('toilets', r'toilet|cistern|siphon|flush'),
+    ('radiators-and-trvs', r'\btrvs?\b|radiator|lockshield|inhibitor|towel rail'),
+    ('boiler-servicing', r'boiler|gas service|gas safety'),
+    ('bathroom-renovation', r'bathroom (renovation|refit)|renovation|refit|tiling'),
+    ('leaking-pipes', r'pipe|soil stack|isolation valve|leak'),
+]
+
+
+def tags_for(text):
+    t = text.lower()
+    return [tag for tag, rx in TAG_WORDS if re.search(rx, t)]
+
+
+def month_date(m):
+    try:
+        return datetime.datetime.strptime(m, '%b %Y').date()
+    except Exception:
+        return datetime.date(2000, 1, 1)
+
+
+def load_jobs():
+    live_path = pathlib.Path(__file__).parent / 'jobs_live.json'
+    live = json.loads(live_path.read_text()) if live_path.exists() else []
+    live_by = {r['ref']: r for r in live if r.get('ref') is not None}
+    jobs = []
+    for h in HAND_JOBS:
+        j = dict(h)
+        r = live_by.get(j.get('ref'))
+        j['date'] = datetime.date.fromisoformat(r['finished']) if r and r.get('finished') else month_date(j['month'])
+        jobs.append(j)
+    have = {j.get('ref') for j in jobs}
+    for r in live:
+        if r.get('ref') in have or not r.get('what') or not r.get('district'):
+            continue
+        what = r['what'].strip().replace(' + ', ' and ').replace(' & ', ' and ')
+        what = what[0].upper() + what[1:]
+        jobs.append(dict(ref=r['ref'], what=what, district=r['district'], town=DISTRICT_TOWN.get(r['district'], ''),
+                         month=r['month'], tags=tags_for(what), date=datetime.date.fromisoformat(r['finished'])))
+    jobs.sort(key=lambda j: (j['date'], j.get('ref') or 0), reverse=True)
+    return jobs
+
+
+JOBS_DONE = load_jobs()
+_newest = max((j['date'] for j in JOBS_DONE), default=datetime.date(2026, 12, 16))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://cunninghamandbaker.co.uk'
 BIZ = f'{SITE}/#business'
 PHONE, PHONE_TEL, EMAIL = '07534 632490', '+447534632490', 'info@cunninghamandbaker.co.uk'
-UPDATED, UPDATED_ISO = 'December 2026', '2026-12-16'
+UPDATED, UPDATED_ISO = _newest.strftime('%B %Y'), _newest.isoformat()
 CSS_V = 5
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -150,7 +208,7 @@ def jobs_list(jobs, show_town=True):
     if not jobs:
         return ''
     li = '\n'.join(
-        f'      <li><span>{esc(j["what"])}</span><small>{esc(TOWN_NAME.get(j["town"], ""))} {esc(j["district"])} · {esc(j["month"])}</small></li>' if show_town
+        f'      <li><span>{esc(j["what"])}</span><small>{esc((TOWN_NAME.get(j["town"], "") + " " + j["district"]).strip())} · {esc(j["month"])}</small></li>' if show_town
         else f'      <li><span>{esc(j["what"])}</span><small>{esc(j["district"])} · {esc(j["month"])}</small></li>'
         for j in jobs)
     return f'    <ul class="recent">\n{li}\n    </ul>'
@@ -239,7 +297,7 @@ STEPS = [
 def common_page(c):
     url = f'{SITE}/jobs/{c["slug"]}/'
     trail = [('Common jobs', '/jobs/'), (c['nav'], None)]
-    done = [j for j in JOBS_DONE if c['slug'] in j['tags']]
+    done = [j for j in JOBS_DONE if c['slug'] in j['tags']][:8]
     parent = SERVICE_BY[c['parent']]
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Service', 'name': c['service'], 'serviceType': c['service'], 'url': url, 'provider': {'@id': BIZ},
@@ -287,7 +345,7 @@ def common_page(c):
 def town_page(t):
     url = f'{SITE}/areas/{t["slug"]}/'
     trail = [('Areas', '/areas/'), (t['short'], None)]
-    done = [j for j in JOBS_DONE if j['town'] == t['slug']]
+    done = [j for j in JOBS_DONE if j['town'] == t['slug']][:10]
     tags = []
     for j in done:
         for g in j['tags']:

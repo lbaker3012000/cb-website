@@ -1,7 +1,9 @@
 """Content for the C&B website's generated pages.
 
-Everything here should be true. Recent jobs come from the job app (no customer names or street addresses,
-just the type of job, the postcode district and the month). Add new jobs to JOBS_DONE as they finish.
+Everything here should be true. JOBS_DONE holds hand-written wording for past jobs (by job number).
+New finished jobs arrive automatically from the job app (tools/jobs_live.json, fetched daily by
+.github/workflows/refresh-jobs.yml): only the type of job, postcode district and month, never names or addresses.
+A hand-written entry here always wins over the app's wording for the same job number.
 """
 
 TOWNS_LINE = 'Bexhill-on-Sea, Hastings, St Leonards, Eastbourne, Battle, Rye, Hailsham and the villages around them'
@@ -10,25 +12,25 @@ TOWNS_LINE = 'Bexhill-on-Sea, Hastings, St Leonards, Eastbourne, Battle, Rye, Ha
 # Finished jobs (anonymised). tags link each job to the "common jobs" pages.
 # ---------------------------------------------------------------------------
 JOBS_DONE = [
-    dict(what='Leaking sink trap found and replaced after water got into the sink cupboard', district='TN38', town='st-leonards', month='Nov 2026', tags=['leak-under-sink']),
-    dict(what='Bath taps replaced', district='TN34', town='hastings', month='Nov 2026', tags=['tap-replacement']),
-    dict(what='Old boxed-in toilet replaced with a concealed cistern, new pipework with isolation valves, and the boxing tiled', district='TN40', town='bexhill', month='Nov 2026', tags=['toilets', 'bathroom-renovation', 'leaking-pipes']),
-    dict(what='Old kitchen sink removed and a new black sink and tap fitted, with new waste pipework', district='TN34', town='hastings', month='Nov 2026', tags=['tap-replacement', 'leak-under-sink']),
-    dict(what='Gas service', district='BN27', town='hailsham', month='Nov 2026', tags=['boiler-servicing']),
-    dict(what='New garden tap and pipework, plus a replacement shower valve and shower unit', district='BN20', town='eastbourne', month='Nov 2026', tags=['tap-replacement', 'showers', 'leaking-pipes']),
-    dict(what='Leaking section of soil stack replaced in the loft, plus a new bath screen, bath panel and bath taps', district='TN38', town='st-leonards', month='Nov 2026', tags=['leaking-pipes', 'shower-screens-and-trays', 'tap-replacement']),
-    dict(what='Six radiator valves (TRVs) and a towel rail valve replaced, a new shower fitted and a sink waste replaced', district='TN35', town='hastings', month='Nov 2026', tags=['radiators-and-trvs', 'showers', 'leak-under-sink']),
-    dict(what='Bath trap replaced', district='BN22', town='eastbourne', month='Nov 2026', tags=['leak-under-sink']),
-    dict(what='Worn washer replaced in a leaking sink trap', district='TN39', town='bexhill', month='Nov 2026', tags=['leak-under-sink']),
-    dict(what='Digital shower processor (pump) replaced', district='TN31', town='rye', month='Nov 2026', tags=['showers']),
-    dict(what='Full bathroom renovation: tiling, new bath, shower, grab rails and shower screen, plus a pump installed to the bath and shower and a toilet siphon replaced', district='TN38', town='st-leonards', month='Nov 2026', tags=['bathroom-renovation', 'showers', 'toilets']),
-    dict(what='Shower tray, shower screen and toilet seat replaced', district='TN37', town='st-leonards', month='Nov 2026', tags=['shower-screens-and-trays', 'toilets']),
-    dict(what='Rainfall shower installed and bath trap replaced', district='BN23', town='eastbourne', month='Nov 2026', tags=['showers', 'leak-under-sink']),
-    dict(what='Toilet and cistern supplied and replaced, old one taken away', district='BN22', town='eastbourne', month='Nov 2026', tags=['toilets']),
-    dict(what='Shower screen replaced', district='BN23', town='eastbourne', month='Dec 2026', tags=['shower-screens-and-trays']),
-    dict(what='New tap supplied and fitted', district='BN21', town='eastbourne', month='Dec 2026', tags=['tap-replacement']),
-    dict(what='Six radiator valves (TRVs) and lockshields replaced and inhibitor added to the heating system', district='TN38', town='st-leonards', month='Dec 2026', tags=['radiators-and-trvs']),
-    dict(what='Shower taken off so the bathroom could be tiled, then the shower, riser and screen refitted', district='TN39', town='bexhill', month='Dec 2026', tags=['showers', 'shower-screens-and-trays', 'bathroom-renovation']),
+    dict(ref=1094, what='Leaking sink trap found and replaced after water got into the sink cupboard', district='TN38', town='st-leonards', month='Nov 2026', tags=['leak-under-sink']),
+    dict(ref=1089, what='Bath taps replaced', district='TN34', town='hastings', month='Nov 2026', tags=['tap-replacement']),
+    dict(ref=1084, what='Old boxed-in toilet replaced with a concealed cistern, new pipework with isolation valves, and the boxing tiled', district='TN40', town='bexhill', month='Nov 2026', tags=['toilets', 'bathroom-renovation', 'leaking-pipes']),
+    dict(ref=1083, what='Old kitchen sink removed and a new black sink and tap fitted, with new waste pipework', district='TN34', town='hastings', month='Nov 2026', tags=['tap-replacement', 'leak-under-sink']),
+    dict(ref=1088, what='Gas service', district='BN27', town='hailsham', month='Nov 2026', tags=['boiler-servicing']),
+    dict(ref=1082, what='New garden tap and pipework, plus a replacement shower valve and shower unit', district='BN20', town='eastbourne', month='Nov 2026', tags=['tap-replacement', 'showers', 'leaking-pipes']),
+    dict(ref=1092, what='Leaking section of soil stack replaced in the loft, plus a new bath screen, bath panel and bath taps', district='TN38', town='st-leonards', month='Nov 2026', tags=['leaking-pipes', 'shower-screens-and-trays', 'tap-replacement']),
+    dict(ref=1099, what='Six radiator valves (TRVs) and a towel rail valve replaced, a new shower fitted and a sink waste replaced', district='TN35', town='hastings', month='Nov 2026', tags=['radiators-and-trvs', 'showers', 'leak-under-sink']),
+    dict(ref=1090, what='Bath trap replaced', district='BN22', town='eastbourne', month='Nov 2026', tags=['leak-under-sink']),
+    dict(ref=1093, what='Worn washer replaced in a leaking sink trap', district='TN39', town='bexhill', month='Nov 2026', tags=['leak-under-sink']),
+    dict(ref=1091, what='Digital shower processor (pump) replaced', district='TN31', town='rye', month='Nov 2026', tags=['showers']),
+    dict(ref=1101, what='Full bathroom renovation: tiling, new bath, shower, grab rails and shower screen, plus a pump installed to the bath and shower and a toilet siphon replaced', district='TN38', town='st-leonards', month='Nov 2026', tags=['bathroom-renovation', 'showers', 'toilets']),
+    dict(ref=1095, what='Shower tray, shower screen and toilet seat replaced', district='TN37', town='st-leonards', month='Nov 2026', tags=['shower-screens-and-trays', 'toilets']),
+    dict(ref=1098, what='Rainfall shower installed and bath trap replaced', district='BN23', town='eastbourne', month='Nov 2026', tags=['showers', 'leak-under-sink']),
+    dict(ref=1096, what='Toilet and cistern supplied and replaced, old one taken away', district='BN22', town='eastbourne', month='Nov 2026', tags=['toilets']),
+    dict(ref=1097, what='Shower screen replaced', district='BN23', town='eastbourne', month='Dec 2026', tags=['shower-screens-and-trays']),
+    dict(ref=1100, what='New tap supplied and fitted', district='BN21', town='eastbourne', month='Dec 2026', tags=['tap-replacement']),
+    dict(ref=1104, what='Six radiator valves (TRVs) and lockshields replaced and inhibitor added to the heating system', district='TN38', town='st-leonards', month='Dec 2026', tags=['radiators-and-trvs']),
+    dict(ref=1105, what='Shower taken off so the bathroom could be tiled, then the shower, riser and screen refitted', district='TN39', town='bexhill', month='Dec 2026', tags=['showers', 'shower-screens-and-trays', 'bathroom-renovation']),
 ]
 
 # ---------------------------------------------------------------------------

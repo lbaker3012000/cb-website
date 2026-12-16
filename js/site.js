@@ -1,7 +1,7 @@
 // C&B website: optional sections and the enquiry form.
 // Fill these in to switch on the matching parts of the page.
 const SITE = {
-  checkatrade: '',          // e.g. 'https://www.checkatrade.com/trades/...'
+  checkatrade: 'https://www.checkatrade.com/trades/cunninghambaker',
   gasSafeNo: '',            // Henry's Gas Safe registration number
   fGasNo: '',               // Henry's F-Gas certificate number
   photos: [],               // e.g. [{ src: 'img/work/bathroom-1.jpg', caption: 'Bathroom refit, Bexhill' }]

@@ -40,9 +40,9 @@ TOWNS = [
     dict(
         slug='bexhill', name='Bexhill-on-Sea', short='Bexhill', districts=['TN39', 'TN40'],
         title='Plumber in Bexhill-on-Sea (TN39, TN40) | C&B',
-        desc='Local plumbing, heating and bathroom work in Bexhill-on-Sea, including Cooden, Little Common and Sidley. Based a few miles away in Ninfield. Call 07534 632490.',
+        desc='Local plumbing, heating and bathroom work in Bexhill-on-Sea, including Cooden, Little Common and Sidley. Based close by in East Sussex. Call 07534 632490.',
         h1='Plumber in Bexhill-on-Sea',
-        lead='Plumbing, heating and bathroom work across Bexhill, from Cooden and Little Common to Sidley and the town centre. We\'re based a few miles away in Ninfield, so Bexhill is right on our doorstep.',
+        lead='Plumbing, heating and bathroom work across Bexhill, from Cooden and Little Common to Sidley and the town centre. We\'re based close by, so Bexhill is right on our doorstep.',
         about=[
             'Bexhill covers the TN39 and TN40 postcodes, and we work all over both. Recent jobs have included a concealed-cistern toilet with new pipework and tiled boxing, a shower taken off and refitted around new tiling in Cooden, and small fixes like a worn sink trap washer.',
             'Being close by means we can usually get to Bexhill quickly to look at a job, and pop back easily for anything that needs a second visit.',
@@ -105,7 +105,7 @@ TOWNS = [
 
 # Smaller areas: listed on the areas hub rather than given thin pages of their own
 OTHER_AREAS = [
-    dict(name='Battle and Ninfield', districts='TN33', note='Our base is in Ninfield, so Battle and the surrounding villages are close by.', town='battle'),
+    dict(name='Battle and nearby villages', districts='TN33', note='Close to our base, so quick to get to.', town='battle'),
     dict(name='Rye and nearby villages', districts='TN31', note='Including a shower processor (pump) replaced in Udimore.', town='rye'),
     dict(name='Hailsham', districts='BN27', note='Including gas servicing.', town='hailsham'),
 ]
@@ -225,19 +225,19 @@ COMMON = [
     dict(
         slug='boiler-servicing', nav='Boiler servicing and gas safety', service='Boiler servicing', parent='heating-and-boilers',
         title='Boiler Servicing & Gas Engineer | Gas Safe Registered | East Sussex | C&B',
-        desc='Boiler servicing and gas work across East Sussex by Henry Cunningham, Gas Safe registered. Keep your boiler safe, efficient and within warranty. Call 07534 632490.',
+        desc='Boiler servicing and gas work across East Sussex by our Gas Safe registered engineer. Keep your boiler safe, efficient and within warranty. Call 07534 632490.',
         h1='Boiler servicing and gas safety',
-        lead='A yearly service keeps your boiler safe and running efficiently, and most manufacturers need one to keep the warranty valid. All our gas work is done by Henry Cunningham, who is Gas Safe registered.',
+        lead='A yearly service keeps your boiler safe and running efficiently, and most manufacturers need one to keep the warranty valid. All our gas work is done by our own Gas Safe registered engineer.',
         signs=['It\'s more than a year since the boiler was last serviced', 'The boiler pressure keeps dropping', 'It\'s making new noises or showing error codes', 'Hot water or heating has become unreliable'],
         what=[
             ('Servicing', 'The boiler checked, cleaned and tested to the manufacturer\'s instructions.'),
             ('Repairs and replacements', 'Faults found and fixed, and boiler replacements with the work registered so you get your compliance certificate.'),
-            ('Gas safety', 'All gas work by Henry Cunningham, Gas Safe registered. You can check him on the Gas Safe Register.'),
+            ('Gas safety', 'All gas work by our Gas Safe registered engineer. You can check our registration on the Gas Safe Register.'),
         ],
         faqs=[
             ('How often should a boiler be serviced?', 'Once a year. Most manufacturers need a yearly service to keep the warranty valid.'),
             ('I can smell gas. What should I do?', 'Don\'t use switches or flames, open windows, turn off the gas at the meter if you can, and call the National Gas Emergency Service on 0800 111 999.'),
-            ('Is your engineer Gas Safe registered?', 'Yes. All gas work is done by Henry Cunningham, who is Gas Safe registered.'),
+            ('Is your engineer Gas Safe registered?', 'Yes. All our gas work is done by our own Gas Safe registered engineer.'),
         ],
     ),
     dict(
@@ -284,13 +284,13 @@ SERVICES = [
         title='Air Conditioning Installation & Servicing in East Sussex | C&B',
         desc='Air conditioning supplied, fitted and serviced across East Sussex and Kent by an F-Gas certified engineer. Split systems that cool and heat. Fixed prices. Call 07534 632490.',
         h1='Air conditioning installation in East Sussex',
-        lead='Wall-mounted split systems that keep a room cool in summer and warm in winter, sized properly for the space and fitted neatly. All air conditioning work is done by Henry Cunningham, our F-Gas certified engineer.',
+        lead='Wall-mounted split systems that keep a room cool in summer and warm in winter, sized properly for the space and fitted neatly. All air conditioning work is done by our own F-Gas certified engineer.',
         service='Air conditioning installation and servicing',
         sections=[
             ('New air conditioning', 'We supply and fit wall-mounted split systems for single rooms or several rooms. We look at the size of the room, where the outdoor unit can go and how the pipework will run, then recommend a system that suits the space rather than the biggest one going.'),
             ('Heating as well as cooling', 'A modern split system works as a heat pump, so the same unit can warm a room in winter as well as cool it in summer. Most systems can be controlled from your phone.'),
             ('Servicing and repairs', 'Already have air conditioning? We service and repair existing systems, so they keep running efficiently.'),
-            ('Who does the work', 'Air conditioning systems contain refrigerant gas, which can only be handled by a certified engineer. Henry Cunningham carries out all of our air conditioning work and is F-Gas certified.'),
+            ('Who does the work', 'Air conditioning systems contain refrigerant gas, which can only be handled by a certified engineer. Our engineer who carries out all of our air conditioning work is F-Gas certified.'),
         ],
         faqs=[
             ('Can air conditioning heat my home too?', 'Yes. Split systems are heat pumps, so they can heat as well as cool. Many people use them as the main heat for a conservatory, office or bedroom.'),
@@ -304,18 +304,18 @@ SERVICES = [
         title='Boilers, Heating & Radiators in East Sussex | C&B',
         desc='Boiler and central heating work across East Sussex and Kent by a Gas Safe registered engineer: boiler swaps, servicing, radiators, TRVs and pumps. Fixed prices. Call 07534 632490.',
         h1='Heating and boiler engineers in East Sussex',
-        lead='From a new boiler to a radiator that won\'t warm up. All gas work is done by Henry Cunningham, our Gas Safe registered engineer.',
+        lead='From a new boiler to a radiator that won\'t warm up. All gas work is done by our own Gas Safe registered engineer.',
         service='Boiler and central heating work',
         sections=[
             ('Boilers', 'Boiler replacements and servicing. When we replace a boiler, we register the work so you get the Building Regulations compliance certificate you\'ll need when you sell the house.'),
             ('Radiators, towel rails and TRVs', 'New radiators and towel rails, moving radiators, and swapping old valves for thermostatic radiator valves (TRVs) so each room heats to the temperature you want.'),
             ('Pumps, valves and controls', 'Faulty pumps, sticking valves, and heating controls that don\'t do what they should. We can also add inhibitor to protect the system from corrosion and sludge.'),
-            ('Gas safety', 'By law, gas work must be done by a Gas Safe registered engineer. Henry Cunningham does all of our gas work, and you can check his registration on the Gas Safe Register.'),
+            ('Gas safety', 'By law, gas work must be done by a Gas Safe registered engineer. Our own engineer does all of our gas work, and you can check our registration on the Gas Safe Register.'),
         ],
         faqs=[
             ('One of my radiators won\'t warm up. Can you help?', 'Yes. It\'s often air in the system, a stuck valve or a system that needs balancing, and it\'s usually a quick fix once we\'ve found the cause.'),
             ('Do you service boilers?', 'Yes. An annual service keeps the boiler safe and running efficiently, and most manufacturers need one to keep the warranty valid.'),
-            ('Are you Gas Safe registered?', 'All gas work is done by Henry Cunningham, who is Gas Safe registered. You can check him on the Gas Safe Register before we start.'),
+            ('Are you Gas Safe registered?', 'Yes. All gas work is done by our own Gas Safe registered engineer. You can check our registration on the Gas Safe Register before we start.'),
         ],
     ),
     dict(

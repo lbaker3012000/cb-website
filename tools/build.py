@@ -399,8 +399,8 @@ def areas_hub():
     cards = '\n'.join(f'''      <a class="card area-card" href="/areas/{t["slug"]}/"><b>{esc(t["name"])}</b><span>{esc(", ".join(t["districts"]))} · {sum(1 for j in JOBS_DONE if j["town"] == t["slug"])} recent jobs</span></a>''' for t in TOWNS)
     others = '\n'.join(f'      <li><b>{esc(o["name"])}</b> ({esc(o["districts"])}). {esc(o["note"])}</li>' for o in OTHER_AREAS)
     out = head('Areas We Cover: Bexhill, Hastings, St Leonards, Eastbourne & East Sussex | C&B',
-               'C&B cover East Sussex and Kent from our base in Ninfield: Bexhill, Hastings, St Leonards, Eastbourne, Battle, Rye, Hailsham and nearby villages.', url, ld)
-    out += hero(trail, 'Based in Ninfield, East Sussex', 'Areas we cover', f'We\'re based in Ninfield and cover East Sussex and Kent, including {TOWNS_LINE}.')
+               'C&B cover East Sussex and Kent: Bexhill, Hastings, St Leonards, Eastbourne, Battle, Rye, Hailsham and nearby villages.', url, ld)
+    out += hero(trail, 'Based in East Sussex', 'Areas we cover', f'We\'re based in East Sussex and cover East Sussex and Kent, including {TOWNS_LINE}.')
     out += f'''
 <section class="section">
   <div class="wrap">
@@ -456,8 +456,8 @@ def sitemap(paths):
 
 def llms_txt():
     lines = ['# C&B (Cunningham & Baker)', '',
-             '> Plumbing, heating, boilers, bathrooms and air conditioning across East Sussex and Kent, based in Ninfield (TN33). '
-             'Gas and air conditioning work is done by Henry Cunningham, Gas Safe registered and F-Gas certified. '
+             '> Plumbing, heating, boilers, bathrooms and air conditioning across East Sussex and Kent. '
+             'Gas and air conditioning work is done by our own Gas Safe registered, F-Gas certified engineer. '
              f'Phone {PHONE}, email {EMAIL}. Fixed price in writing before any work starts.', '',
              f'Areas covered: {TOWNS_LINE}. Postcodes include ' + ', '.join(d for t in TOWNS for d in t['districts']) + ', TN31, TN33 and BN27.', '',
              '## Services']

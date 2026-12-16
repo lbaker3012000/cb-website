@@ -24,9 +24,9 @@
 <meta property="og:image:alt" content="C&amp;B: Air conditioning, Bathrooms, Plumbing">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=3">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": ["Plumber", "HVACBusiness"], "@id": "https://cunninghamandbaker.co.uk/#business", "name": "C&B", "alternateName": "Cunningham & Baker", "description": "Air conditioning, boilers and heating, bathrooms, plumbing and general building across East Sussex and Kent.", "url": "https://cunninghamandbaker.co.uk/", "telephone": "+447534632490", "email": "info@cunninghamandbaker.co.uk", "logo": "https://cunninghamandbaker.co.uk/img/icon-512.png", "image": "https://cunninghamandbaker.co.uk/img/share.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Ninfield Cottage, High Street", "addressLocality": "Ninfield", "addressRegion": "East Sussex", "postalCode": "TN33 9JR", "addressCountry": "GB"}, "areaServed": [{"@type": "AdministrativeArea", "name": "East Sussex"}, {"@type": "AdministrativeArea", "name": "Kent"}, {"@type": "City", "name": "Bexhill-on-Sea"}, {"@type": "City", "name": "Hastings"}, {"@type": "City", "name": "St Leonards-on-Sea"}, {"@type": "City", "name": "Eastbourne"}, {"@type": "City", "name": "Battle"}, {"@type": "City", "name": "Rye"}], "founder": [{"@type": "Person", "name": "Henry Cunningham"}, {"@type": "Person", "name": "Luke Baker"}], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Air conditioning installation and servicing", "url": "https://cunninghamandbaker.co.uk/air-conditioning/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Boiler and central heating work", "url": "https://cunninghamandbaker.co.uk/heating-and-boilers/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bathroom and shower room refits", "url": "https://cunninghamandbaker.co.uk/bathrooms/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Plumbing repairs", "url": "https://cunninghamandbaker.co.uk/plumbing/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "General building and carpentry"}}]}, "knowsAbout": ["Air conditioning", "Boilers", "Central heating", "Bathroom installation", "Plumbing", "General building"], "sameAs": ["https://www.checkatrade.com/trades/cunninghambaker"]}, {"@type": "WebSite", "@id": "https://cunninghamandbaker.co.uk/#website", "url": "https://cunninghamandbaker.co.uk/", "name": "C&B", "alternateName": "Cunningham & Baker", "inLanguage": "en-GB", "publisher": {"@id": "https://cunninghamandbaker.co.uk/#business"}}]}
+{"@context": "https://schema.org", "@graph": [{"@type": ["Plumber", "HVACBusiness"], "@id": "https://cunninghamandbaker.co.uk/#business", "name": "C&B", "alternateName": "Cunningham & Baker", "description": "Air conditioning, boilers and heating, bathrooms, plumbing and general building across East Sussex and Kent.", "url": "https://cunninghamandbaker.co.uk/", "telephone": "+447534632490", "email": "info@cunninghamandbaker.co.uk", "logo": "https://cunninghamandbaker.co.uk/img/icon-512.png", "image": "https://cunninghamandbaker.co.uk/img/share.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Ninfield Cottage, High Street", "addressLocality": "Ninfield", "addressRegion": "East Sussex", "postalCode": "TN33 9JR", "addressCountry": "GB"}, "areaServed": [{"@type": "AdministrativeArea", "name": "East Sussex"}, {"@type": "AdministrativeArea", "name": "Kent"}, {"@type": "City", "name": "Bexhill-on-Sea"}, {"@type": "City", "name": "Hastings"}, {"@type": "City", "name": "St Leonards-on-Sea"}, {"@type": "City", "name": "Eastbourne"}, {"@type": "City", "name": "Battle"}, {"@type": "City", "name": "Rye"}], "founder": [{"@type": "Person", "name": "Henry Cunningham"}, {"@type": "Person", "name": "Luke Baker"}], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Air conditioning installation and servicing"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Boiler and central heating work"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Bathroom and shower room refits"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Plumbing repairs"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "General building and carpentry"}}]}, "knowsAbout": ["Air conditioning", "Boilers", "Central heating", "Bathroom installation", "Plumbing", "General building"]}, {"@type": "WebSite", "@id": "https://cunninghamandbaker.co.uk/#website", "url": "https://cunninghamandbaker.co.uk/", "name": "C&B", "alternateName": "Cunningham & Baker", "inLanguage": "en-GB", "publisher": {"@id": "https://cunninghamandbaker.co.uk/#business"}}]}
 </script>
 </head>
 <body>
@@ -41,7 +41,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#services">Services</a>
       <a href="#why">Why us</a>
-      <a href="#reviews">Reviews</a>
+      <a href="#reviews" data-optional="reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-gold top-call" href="tel:+447534632490">Call us now</a>
@@ -78,28 +78,24 @@
         <h3>Air conditioning</h3>
         <p>Wall-mounted split systems that cool in summer and heat in winter, sized properly for the room. Supplied and fitted by Henry Cunningham, our F-Gas certified engineer.</p>
         <ul><li>New installs, single or multi-room</li><li>App and Wi-Fi control</li><li>Servicing and repairs</li></ul>
-        <a class="svc-more" href="/air-conditioning/">More about air conditioning <span aria-hidden="true">→</span></a>
       </article>
       <article class="card svc">
         <svg class="svc-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="18" width="7" height="22" rx="3.5"/><rect x="20.5" y="18" width="7" height="22" rx="3.5"/><rect x="31" y="18" width="7" height="22" rx="3.5"/><path d="M14 6c-2 3 2 5 0 8M24 6c-2 3 2 5 0 8M34 6c-2 3 2 5 0 8"/></svg>
         <h3>Heating and boilers</h3>
         <p>Boiler and central heating work by Henry Cunningham, our Gas Safe registered engineer, from a new boiler to a radiator that won't warm up.</p>
         <ul><li>Boiler swaps and servicing</li><li>Radiators, towel rails and TRVs</li><li>Pumps, valves and controls</li></ul>
-        <a class="svc-more" href="/heating-and-boilers/">More about heating and boilers <span aria-hidden="true">→</span></a>
       </article>
       <article class="card svc">
         <svg class="svc-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22h36"/><path d="M9 22c0 9 5 14 15 14s15-5 15-14"/><path d="M36 22V10a4 4 0 0 0-8 0v2.5"/><path d="M14 40l-2 4M34 40l2 4"/></svg>
         <h3>Bathrooms</h3>
         <p>Full bathroom and shower room refits, or just the part that needs doing, finished neatly and sealed properly.</p>
         <ul><li>Complete refits and tiling</li><li>Showers, trays and screens</li><li>Toilets, basins and baths</li></ul>
-        <a class="svc-more" href="/bathrooms/">More about bathrooms <span aria-hidden="true">→</span></a>
       </article>
       <article class="card svc">
         <svg class="svc-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h16a6 6 0 0 1 6 6v6"/><path d="M8 10v8"/><path d="M26 26h8v4h-8z"/><path d="M30 34c-2 3 2 5 0 8"/></svg>
         <h3>Plumbing</h3>
         <p>The everyday jobs, sorted quickly and properly so they stay sorted.</p>
         <ul><li>Leaks, taps and wastes</li><li>Toilets and cisterns</li><li>Isolation valves and pipework</li></ul>
-        <a class="svc-more" href="/plumbing/">More about plumbing <span aria-hidden="true">→</span></a>
       </article>
       <article class="card svc">
         <svg class="svc-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36"/><path d="M10 40V24l14-12 14 12v16"/><path d="M20 40V30h8v10"/></svg>
@@ -141,13 +137,14 @@
   </div>
 </section>
 
-<section class="section section-cream" id="reviews">
+<!-- Checkatrade: shown once the profile link is added -->
+<section class="section section-cream" id="reviews" data-optional="reviews" hidden>
   <div class="wrap reviews-in">
     <div>
       <h2>Rated by our customers</h2>
       <p class="section-lead">Most of our work comes through Checkatrade, where every review is from a real customer. Have a read.</p>
     </div>
-    <a class="btn btn-navy btn-big" href="https://www.checkatrade.com/trades/cunninghambaker" target="_blank" rel="noopener">See our Checkatrade reviews</a>
+    <a class="btn btn-navy btn-big" data-fill-href="checkatrade" href="#" target="_blank" rel="noopener">See our Checkatrade reviews</a>
   </div>
 </section>
 
@@ -207,7 +204,6 @@
     <img src="img/cb-banner.jpg" alt="C&amp;B, Air conditioning, Bathrooms, Plumbing" width="300" height="98" loading="lazy" decoding="async">
     <div>
       <p><a href="tel:+447534632490">07534 632490</a> · <a href="mailto:info@cunninghamandbaker.co.uk">info@cunninghamandbaker.co.uk</a></p>
-      <p class="foot-links"><a href="/air-conditioning/">Air conditioning</a> · <a href="/heating-and-boilers/">Heating and boilers</a> · <a href="/bathrooms/">Bathrooms</a> · <a href="/plumbing/">Plumbing</a></p>
       <p>Covering East Sussex &amp; Kent</p>
       <p class="small">C&amp;B is the trading name of Henry Cunningham and Luke Baker, Ninfield Cottage, High Street, Ninfield, East Sussex TN33 9JR. © <span id="yr">2026</span></p>
       <p class="small"><a href="privacy.html">Privacy and cookies</a></p>

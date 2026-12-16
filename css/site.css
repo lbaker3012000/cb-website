@@ -128,28 +128,3 @@ img { max-width: 100%; height: auto; }
 /* Skip link for keyboard and screen-reader users */
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: #fff; color: #0d2131; padding: 10px 16px; border-radius: 6px; font-weight: 700; }
 .skip:focus { top: 12px; }
-
-/* Service pages */
-.svc-more { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--gold-deep); text-decoration: none; }
-.svc-more:hover { text-decoration: underline; }
-.foot-links a { margin: 0 2px; }
-.hero-sub { padding: 46px 0 56px; }
-.crumbs { font-size: .9rem; color: #c9cfd5; margin-bottom: 14px; }
-.crumbs a { color: var(--cream); }
-.svc-blocks { display: grid; gap: 30px 40px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.svc-block { border-top: 3px solid var(--gold); padding-top: 14px; }
-.svc-block h2 { font-size: 1.35rem; margin-bottom: 8px; }
-.svc-block p { color: var(--muted); margin: 0; }
-.steps { list-style: none; counter-reset: s; padding: 0; margin: 22px 0 0; display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.steps li { counter-increment: s; position: relative; padding-left: 52px; }
-.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: var(--navy); font-weight: 700; display: grid; place-items: center; }
-.steps b { display: block; color: #fff; margin-bottom: 4px; }
-.steps span { color: #d6dbe0; }
-.faq-wrap { max-width: 760px; }
-.faq { border-bottom: 1px solid var(--line); padding: 14px 0; }
-.faq summary { font-weight: 700; cursor: pointer; font-size: 1.05rem; }
-.faq p { color: var(--muted); margin: 10px 0 0; }
-.cta-pair { display: flex; flex-wrap: wrap; gap: 12px; }
-.more-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 18px; }
-.more-card { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--navy); text-decoration: none; padding: 18px 20px; }
-.more-card:hover { border-color: var(--gold); }

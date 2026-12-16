@@ -359,3 +359,95 @@ SERVICES = [
         ],
     ),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Real Checkatrade reviews (first name + initial, job, postcode district). Update the count as reviews come in.
+# ---------------------------------------------------------------------------
+CHECKATRADE = dict(url='https://www.checkatrade.com/trades/cunninghambaker', score='10', count=19)
+REVIEWS = [
+    dict(quote='Kitchen taps replaced. Friendly, efficient and good advice given. Would use again.', name='Lyn P', job='Plumbing', district='BN21'),
+    dict(quote='They were flexible around our availability.', name='Matt P', job='Bathroom fitting', district='TN38'),
+    dict(quote='Arrived on time and were very efficient.', name='Alison S', job='Shower repair', district='TN39'),
+]
+
+# Icons (24x24, stroked) for the service rows
+ICONS = {
+    'plumbing': 'M3 12V8h11v4H3zm5-4V4M5 4h6m3 5h4q4 0 4 4v3h-4v-2q0-2-2-2h-2M4 12v4H1V5h3v3m16 11v2',
+    'heating-and-boilers': 'M12 2c1 6-6 7-3 12 2-1 4-3 5-6 4 3 6 6 5 9a7.5 7.5 0 0 1-14-1c-1-5 4-8 7-14z',
+    'bathrooms': 'M2 12h20M3 12q0 7 5 7h8q5 0 5-7M5 12V5a2 2 0 0 1 4 0m-2 1h4M7 19l-1 2m11-2 1 2',
+    'air-conditioning': 'M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1',
+    'building-work': 'M3 21V9l9-7 9 7v12H3m6 0v-8h6v8',
+}
+# Order and one-line summaries for the service rows
+SERVICE_ROWS = [
+    ('plumbing', 'Plumbing', 'Leak repairs, taps, toilets and pipework'),
+    ('heating-and-boilers', 'Heating and boilers', 'Boiler servicing, replacements and radiators'),
+    ('bathrooms', 'Bathrooms', 'Refits, tiling and walk-in showers'),
+    ('air-conditioning', 'Air conditioning', 'Single and multi-room systems'),
+    ('building-work', 'Building work', 'Carpentry, stud walls and brickwork'),
+]
+
+# "Help us bring the right parts": what to tell us, per service
+TIPS = {
+    'plumbing': [
+        ('Leaks under the sink', 'Let us know if it drips all the time or only when you empty the sink. That helps us work out what to bring.'),
+        ('Taps and toilets', 'A tap that won\'t turn off or a toilet that keeps filling can often be repaired without replacing the whole fitting.'),
+        ('New kitchens', 'Send over your kitchen plan so we can see where the sink, dishwasher and washing machine need to go.'),
+    ],
+    'heating-and-boilers': [
+        ('Boiler servicing and replacement', 'If you know the make and model, include it in your enquiry. For a replacement, tell us how many bathrooms you have and where the boiler sits now.'),
+        ('Cold radiators', 'Let us know how many radiators are affected and whether you\'re still getting hot water.'),
+        ('Moving a radiator', 'Changing the layout of a room? Show us where you\'d like the radiator and we\'ll talk through the pipework.'),
+    ],
+    'bathrooms': [
+        ('Keeping part of your bathroom', 'Tell us what you\'d like to keep. We can replace individual fittings and work around the rest of the room.'),
+        ('Choosing a shower', 'Send us a link to the one you like. We can check it suits your plumbing before you order it.'),
+        ('Planning a full refit', 'Start with a few photos and a rough budget. Tell us what bothers you about the room now and what you\'d like to change.'),
+    ],
+    'air-conditioning': [
+        ('Choosing a unit', 'Room dimensions, windows and the direction they face help us work out what size unit you need.'),
+        ('Where it goes', 'We\'ll look at the best place for the indoor unit and where the outdoor unit and pipework can go.'),
+        ('Repairs and servicing', 'If you already have a unit, include the make and model and any error code in your message.'),
+    ],
+    'building-work': [
+        ('Carpentry', 'We can box in exposed pipes and build stud walls as part of a bathroom refit.'),
+        ('Brickwork', 'We also take on small brickwork repairs. Tell us where the damage is and roughly how much needs repairing.'),
+        ('Finishing the room', 'Ask us to include the tiling and any repairs to the walls in your bathroom quote.'),
+    ],
+}
+
+BUILDING = dict(
+    slug='building-work',
+    nav='Building work',
+    title='Carpentry, Stud Walls & Small Building Work in East Sussex | C&B',
+    desc='Boxing in, stud walls, carpentry, small brickwork repairs, tiling and making good across East Sussex and Kent, often alongside a bathroom or heating job. Call 07534 632490.',
+    h1='Carpentry and small building work',
+    lead='Carpentry, stud walls, small brickwork repairs and making good. Usually alongside a bathroom or heating job, so it\'s all in one quote and one team.',
+    service='Carpentry and small building work',
+    sections=[
+        ('Boxing in and stud walls', 'Exposed pipes boxed in neatly, and stud walls built to make space for a new layout, a concealed cistern or a shower.'),
+        ('Carpentry', 'Bath panel supports, cupboards hung, and the timber work that comes with moving a bathroom or kitchen around.'),
+        ('Small brickwork repairs', 'Small brickwork repairs. Tell us where the damage is and roughly how much needs repairing, and we\'ll let you know if it\'s one for us.'),
+        ('Tiling and making good', 'Tiling, filling and making good after plumbing and heating work, so the room is finished properly rather than left for someone else.'),
+    ],
+    faqs=[
+        ('Do you only do building work alongside plumbing?', 'Mostly it\'s part of a bathroom or heating job, but we\'re happy to look at small standalone jobs too. Call and tell us what it is.'),
+        ('Can you box in pipes and tile over it?', 'Yes. We\'ve boxed in a concealed cistern and its new pipework and tiled the boxing in Bexhill.'),
+        ('How big a building job do you take on?', 'Smaller jobs: boxing in, stud walls, carpentry, tiling and small brickwork repairs. Tell us what it is and we\'ll say honestly if it\'s one for us.'),
+    ],
+)
+SERVICES.append(BUILDING)
+
+# What to tell us, per common job (shown on the job pages)
+TELL = {
+    'tap-replacement': 'Tell us which tap it is, whether it drips from the spout or leaks underneath, and send a photo of the tap and the pipes below it if you can.',
+    'leak-under-sink': 'Let us know if it drips all the time or only when you empty the sink. That helps us work out what to bring.',
+    'toilets': 'Tell us whether it keeps running, won\'t flush first time or is leaking, and whether it\'s a normal or a concealed cistern.',
+    'showers': 'Send us a link to the shower you like. We can check it suits your plumbing before you order it. For a fault, tell us the make and what it\'s doing.',
+    'shower-screens-and-trays': 'Tell us where the water is getting out, whether the tray moves when you stand on it, and send a photo of the corner where it leaks.',
+    'radiators-and-trvs': 'Let us know how many radiators are affected and whether you\'re still getting hot water.',
+    'boiler-servicing': 'If you know the make and model, include it in your enquiry, along with when it was last serviced.',
+    'bathroom-renovation': 'Start with a few photos and a rough budget. Tell us what bothers you about the room now and what you\'d like to change.',
+    'leaking-pipes': 'Tell us where you can see the water or staining, and whether it\'s worse when a tap is running, a toilet is flushed or the heating is on.',
+}

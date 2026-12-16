@@ -4,7 +4,6 @@ const SITE = {
   checkatrade: 'https://www.checkatrade.com/trades/cunninghambaker',
   gasSafeNo: '',            // Gas Safe registration number
   fGasNo: '',               // F-Gas certificate number
-  photos: [],               // e.g. [{ src: 'img/work/bathroom-1.jpg', caption: 'Bathroom refit, Bexhill' }]
 };
 
 // Enquiries go into the C&B job app (as a new enquiry) and a copy is emailed to info@
@@ -12,7 +11,7 @@ const SUPABASE_URL = 'https://sbkhayldmeuatszvmwxx.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_T7uSCj3HzQPmVGt3LE95HA_Vz8LviT1';
 const EMAIL_TO = 'b42404ac59568a0692392c8032387ceb'; // FormSubmit's code for info@ (keeps the address out of the page source)
 
-document.getElementById('yr').textContent = new Date().getFullYear();
+const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 
 function show(name) { document.querySelectorAll(`[data-optional="${name}"]`).forEach(el => { el.hidden = false; el.style.display = ''; }); }
 document.querySelectorAll('.nav [data-optional]').forEach(el => { el.style.display = 'none'; });
@@ -28,13 +27,9 @@ if (SITE.gasSafeNo || SITE.fGasNo) {
   document.querySelectorAll('.badge img[data-src]').forEach(i => { i.src = i.dataset.src; });
   show('badges');
 }
-if (SITE.photos.length) {
-  const g = document.querySelector('.gallery');
-  g.innerHTML = SITE.photos.map(p => `<figure><img src="${p.src}" alt="${p.caption || 'Our work'}" loading="lazy">${p.caption ? `<figcaption>${p.caption}</figcaption>` : ''}</figure>`).join('');
-  show('work');
-}
 
 const form = document.getElementById('enquiry');
+if (form) {
 const note = document.getElementById('form-note');
 const say = (text, kind) => { note.textContent = text; note.className = `form-note ${kind || ''}`; };
 
@@ -79,3 +74,4 @@ form.addEventListener('submit', async e => {
     say('Sorry, that didn\'t send. Please call or text us on 07534 632490.', 'err');
   }
 });
+}

@@ -238,3 +238,7 @@ blockquote { font: normal clamp(25px, 2.6vw, 38px)/1.16 Georgia, 'Times New Roma
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .row .arr { transition: none; } }
 @media print { .top, .call-bar, .menu { display: none; } body { background: #fff; color: #000; } }
+.badge { text-decoration: none; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 18px; border: 2px solid var(--gold); }
+.badge-k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--gold-deep); }
+.badge b { font-size: 22px; letter-spacing: -.02em; }
+a.badge:hover { background: var(--cream); }

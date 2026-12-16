@@ -73,7 +73,8 @@ SITE = 'https://cunninghamandbaker.co.uk'
 BIZ = f'{SITE}/#business'
 PHONE, PHONE_TEL, EMAIL = '07534 632490', '+447534632490', 'info@cunninghamandbaker.co.uk'
 UPDATED, UPDATED_ISO = _newest.strftime('%B %Y'), _newest.isoformat()
-CSS_V = 6
+CSS_V = 7
+GAS_SAFE_NO, FGAS_NO = '986590', 'FGAS3029408'
 GSC = '<meta name="google-site-verification" content="TLN8TwroaI95GrN9q3Tgmts9U_lkfYRWjyepFagCLv0" />'
 LEGAL = 'C&amp;B is the trading name of Henry Cunningham and Luke Baker, Ninfield Cottage, High Street, Ninfield, East Sussex TN33 9JR.'
 esc = lambda s: html.escape(str(s), quote=True)
@@ -177,6 +178,7 @@ def footer(script=''):
       <p><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
       <p class="foot-links">{svc}</p>
       <p class="foot-links">{towns} · <a href="/areas/">All areas</a> · <a href="/jobs/">Common jobs</a></p>
+      <p>Gas Safe registered no. {GAS_SAFE_NO} · F-Gas certificate no. {FGAS_NO}</p>
       <p>{LEGAL} © 2026 · <a href="/privacy.html">Privacy and cookies</a></p>
     </div>
   </div>
@@ -286,6 +288,12 @@ def jobs_list(jobs, show_town=True):
     return '    <ul class="recent">\n' + '\n'.join(li) + '\n    </ul>'
 
 
+def badges():
+    return (f'<div class="badges">'
+            f'<a class="badge" href="https://www.gassaferegister.co.uk/" target="_blank" rel="noopener"><span class="badge-k">Gas Safe registered</span><b>{GAS_SAFE_NO}</b></a>'
+            f'<div class="badge"><span class="badge-k">F-Gas certified</span><b>{FGAS_NO}</b></div></div>')
+
+
 def updated_line():
     return f'<div class="wrap"><p class="updated">Last updated {UPDATED}</p></div>'
 
@@ -303,7 +311,11 @@ def business_ld():
                 {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': SERVICE_BY[s]['service'], 'url': f'{SITE}/{s}/'}} for s, _, _ in SERVICE_ROWS]},
             'knowsAbout': ['Plumbing', 'Boilers', 'Central heating', 'Bathroom installation', 'Air conditioning', 'Carpentry']
                           + [c['service'] for c in COMMON],
-            'sameAs': [CHECKATRADE['url']]}
+            'sameAs': [CHECKATRADE['url']],
+            'hasCredential': [
+                {'@type': 'EducationalOccupationalCredential', 'name': f'Gas Safe Register registration {GAS_SAFE_NO}',
+                 'recognizedBy': {'@type': 'Organization', 'name': 'Gas Safe Register', 'url': 'https://www.gassaferegister.co.uk/'}},
+                {'@type': 'EducationalOccupationalCredential', 'name': f'F-Gas certificate {FGAS_NO}'}]}
 
 
 # ---------------------------------------------------------------------------
@@ -364,11 +376,7 @@ def home_page():
       <div><h3>Local and reachable</h3><p>A small team covering East Sussex and Kent. You\'ll talk to the people who do the work.</p></div>
       <div><h3>Tidy and careful</h3><p>Dust sheets down, mess cleared away, and we\'ll show you how everything works before we leave.</p></div>
     </div>
-    <!-- Gas Safe / F-Gas registrations: shown once the numbers are added in js/site.js -->
-    <div class="badges" data-optional="badges" hidden>
-      <div class="badge"><img data-src="/img/gas-safe.png" alt="Gas Safe Register"><span>Gas Safe reg. no. <b data-fill="gas-safe-no"></b></span></div>
-      <div class="badge"><img data-src="/img/f-gas.png" alt="F-Gas Register"><span>F-Gas cert. no. <b data-fill="f-gas-no"></b></span></div>
-    </div>
+    {badges()}
   </div>
 </section>
 
@@ -442,7 +450,7 @@ document.querySelectorAll('.slide-nav button').forEach(b => b.addEventListener('
   const s = document.getElementById('slides'); s.scrollBy({ left: s.clientWidth * Number(b.dataset.step), behavior: 'smooth' });
 }));
 </script>
-<script src="/js/site.js?v=7"></script>
+<script src="/js/site.js?v=8"></script>
 '''
     return out + footer(script)
 
@@ -468,6 +476,7 @@ def service_page(p):
     <div class="cols">
 {cols}
     </div>
+    {badges() if p["slug"] in ("heating-and-boilers", "air-conditioning") else ""}
   </div>
 </section>
 '''
@@ -525,6 +534,8 @@ def common_page(c):
     signs = '\n'.join(f'        <li>{esc(s)}</li>' for s in c['signs'])
     what = '\n'.join(f'      <div><b>{esc(h)}</b><p>{esc(t)}</p></div>' for h, t in c['what'])
     out = head(c['title'], c['desc'], url, ld) + sub_hero(trail, 'Bexhill, Hastings, St Leonards & Eastbourne', c['h1'], c['lead'])
+    if c['slug'] == 'boiler-servicing':
+        out += f'<div class="wrap" style="padding-top:28px">{badges()}</div>'
     out += f'''
 <section class="block">
   <div class="wrap split">
@@ -758,7 +769,7 @@ def sitemap(paths):
 def llms_txt():
     lines = ['# C&B (Cunningham & Baker)', '',
              '> Plumbing, heating, boilers, bathrooms, air conditioning and small building work across East Sussex and Kent. '
-             'Gas and air conditioning work is done by our own Gas Safe registered, F-Gas certified engineer. '
+             f'Gas and air conditioning work is done by our own Gas Safe registered (no. {GAS_SAFE_NO}), F-Gas certified (no. {FGAS_NO}) engineer. '
              f'Rated {CHECKATRADE["score"]}/10 on Checkatrade from {CHECKATRADE["count"]} reviews. '
              f'Phone {PHONE}, email {EMAIL}. Fixed price in writing before any work starts.', '',
              f'Areas covered: {TOWNS_LINE}. Postcodes include ' + ', '.join(d for t in TOWNS for d in t['districts']) + ', TN31, TN33 and BN27.', '',

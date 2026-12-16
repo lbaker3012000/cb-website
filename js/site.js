@@ -2,8 +2,6 @@
 // Fill these in to switch on the matching parts of the page.
 const SITE = {
   checkatrade: 'https://www.checkatrade.com/trades/cunninghambaker',
-  gasSafeNo: '',            // Gas Safe registration number
-  fGasNo: '',               // F-Gas certificate number
 };
 
 // Enquiries go into the C&B job app (as a new enquiry) and a copy is emailed to info@
@@ -19,13 +17,6 @@ document.querySelectorAll('.nav [data-optional]').forEach(el => { el.style.displ
 if (SITE.checkatrade) {
   document.querySelectorAll('[data-fill-href="checkatrade"]').forEach(a => { a.href = SITE.checkatrade; });
   show('reviews');
-}
-if (SITE.gasSafeNo || SITE.fGasNo) {
-  document.querySelectorAll('[data-fill="gas-safe-no"]').forEach(b => { b.textContent = SITE.gasSafeNo; });
-  document.querySelectorAll('[data-fill="f-gas-no"]').forEach(b => { b.textContent = SITE.fGasNo; });
-  document.querySelectorAll('.badge').forEach((b, i) => { if (!(i === 0 ? SITE.gasSafeNo : SITE.fGasNo)) b.remove(); });
-  document.querySelectorAll('.badge img[data-src]').forEach(i => { i.src = i.dataset.src; });
-  show('badges');
 }
 
 const form = document.getElementById('enquiry');

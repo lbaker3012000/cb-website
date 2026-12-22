@@ -601,7 +601,8 @@ def town_page(t):
         for g in j['tags']:
             if g not in tags:
                 tags.append(g)
-    rev = next((r for r in REVIEWS if r['district'] in t['districts']), None)
+    # A review from this town if we have one, otherwise from nearby (its postcode district is shown, so it stays honest)
+    rev = next((r for r in REVIEWS if r['district'] in t['districts']), None) or next((r for d in ('TN38', 'TN39', 'BN21') for r in REVIEWS if r['district'] == d), None)
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Service', 'name': f'Plumbing, heating and bathrooms in {t["name"]}', 'serviceType': 'Plumber', 'url': url, 'provider': {'@id': BIZ},
          'areaServed': [{'@type': 'City', 'name': t['name']}] + [{'@type': 'AdministrativeArea', 'name': f'{d} postcode district'} for d in t['districts']]},
@@ -618,16 +619,30 @@ def town_page(t):
   </div>
 </section>
 '''
-    if done or rev:
+    score = f'<p class="by" style="margin-top:14px"><a href="{CHECKATRADE["url"]}" target="_blank" rel="noopener">Rated {CHECKATRADE["score"]}/10 on Checkatrade from {CHECKATRADE["count"]} reviews</a></p>'
+    if done:
         out += f'''
 <section class="block paper">
   <div class="wrap split">
     <div>
       <p class="eyebrow">Recent work</p><h2>Recent jobs in {esc(t["short"])}</h2>
       {review_html(rev) if rev else ""}
+      {score}
     </div>
     <div>
 {jobs_list(done, show_town=False)}
+    </div>
+  </div>
+</section>
+'''
+    else:
+        out += f'''
+<section class="block paper">
+  <div class="wrap split">
+    <div><p class="eyebrow">Reviews</p><h2>What our customers say</h2></div>
+    <div>
+      {review_html(rev) if rev else ""}
+      {score}
     </div>
   </div>
 </section>
